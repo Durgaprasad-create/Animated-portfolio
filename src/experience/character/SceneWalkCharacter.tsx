@@ -9,10 +9,9 @@ import {
   applySmartphoneHoldAndTapPose,
   applyWalkToePushOffRoll,
   computeZeroSlideStepAdvance,
-  roadCrownY,
+  type GroundHeight,
   sampleWalkMinSoleY,
 } from '@/experience/character/walkGrounding';
-import { MORNING_SUN_OFFSET } from '@/experience/environment/environmentConfig';
 import { SmartphoneProp } from '@/experience/smartphone/SmartphoneProp';
 import type { AssetLoadStatus } from '@/types/animation';
 import type { InteractionState } from '@/types/interaction';
@@ -20,6 +19,7 @@ import { MODEL_ASSETS } from '@/utils/assetPaths';
 import { disposeAnimationMixer, disposeObject3D } from '@/utils/threeCleanup';
 
 interface SceneWalkCharacterProps {
+  groundHeight: GroundHeight;
   worldPositionRef: MutableRefObject<THREE.Vector3>;
   interactionState?: InteractionState;
   reducedMotion?: boolean;
@@ -41,7 +41,7 @@ interface CharacterRuntimeState {
   rightHandBone: THREE.Bone | null;
 }
 
-const WORLD_SUN_DIRECTION = new THREE.Vector3(...MORNING_SUN_OFFSET).normalize();
+const WORLD_SUN_DIRECTION = new THREE.Vector3(-14, 22, -31).normalize();
 
 const RIM_LIGHT_MATERIALS = new Set([
   'HAIR',
@@ -95,6 +95,7 @@ function applyAnimeMorningHarmonyShader(mat: THREE.Material, isDarkFabric: boole
 }
 
 export function SceneWalkCharacter({
+  groundHeight,
   worldPositionRef,
   interactionState = 'CHARACTER_WALKING',
   reducedMotion = false,
@@ -219,7 +220,7 @@ export function SceneWalkCharacter({
         );
         worldPositionRef.current.set(
           WALK_SCENE_BOUNDS.startX,
-          roadCrownY(WALK_SCENE_BOUNDS.startX) + initialLift,
+          groundHeight(WALK_SCENE_BOUNDS.startX, WALK_SCENE_BOUNDS.startZ) + initialLift,
           WALK_SCENE_BOUNDS.startZ,
         );
 
@@ -258,7 +259,7 @@ export function SceneWalkCharacter({
       }
       setRuntime(null);
     };
-  }, [onStatusChange, worldPositionRef]);
+  }, [groundHeight, onStatusChange, worldPositionRef]);
 
   // Reset foot tracking cleanly when transitioning back to active walking
   useEffect(() => {
@@ -417,7 +418,8 @@ export function SceneWalkCharacter({
 
     const walkLiftY = -sampleWalkMinSoleY(normalizedPhase);
     const blendedLiftY = walkLiftY * walkWeight;
-    worldPositionRef.current.y = roadCrownY(worldPositionRef.current.x) + blendedLiftY;
+    worldPositionRef.current.y =
+      groundHeight(worldPositionRef.current.x, worldPositionRef.current.z) + blendedLiftY;
 
     group.position.copy(worldPositionRef.current);
   });
@@ -430,7 +432,11 @@ export function SceneWalkCharacter({
     <>
       <group
         ref={groupRef}
-        position={[WALK_SCENE_BOUNDS.startX, roadCrownY(0), WALK_SCENE_BOUNDS.startZ]}
+        position={[
+          WALK_SCENE_BOUNDS.startX,
+          groundHeight(WALK_SCENE_BOUNDS.startX, WALK_SCENE_BOUNDS.startZ),
+          WALK_SCENE_BOUNDS.startZ,
+        ]}
       >
         <primitive object={runtime.scene} />
       </group>

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Link } from 'react-router';
 import sourceArchiveUrl from '../../artwork/geodata/mindspace-osm.json.gz?url';
-import { LabOrbitCameraRig } from '@/dev/LabOrbitCameraRig';
+import { OrbitCameraRig } from '@/experience/camera/OrbitCameraRig';
+import { WebGLFallback } from '@/components/WebGLFallback';
 import { ExperienceCanvas } from '@/experience/ExperienceCanvas';
 import { MindspaceWorld, type MindspaceLoadStatus } from '@/experience/mindspace/MindspaceWorld';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
@@ -16,10 +16,11 @@ const VIEWS = [
   { label: 'District', position: [590, 1190, 495], target: [-46, 3, 64] },
 ] satisfies { label: string; position: Position; target: Position }[];
 
-export default function MindspaceLabPage() {
+export default function MindspaceExplorer() {
   const [view, setView] = useState(0);
   const [viewRevision, setViewRevision] = useState(0);
   const [status, setStatus] = useState<MindspaceLoadStatus>('loading');
+  const webglSupported = useExperienceStore((state) => state.webglSupported);
   const reducedMotion = useExperienceStore((state) => state.reducedMotion);
   const selected = VIEWS[view] ?? VIEWS[0]!;
 
@@ -36,6 +37,8 @@ export default function MindspaceLabPage() {
     ),
   );
 
+  if (!webglSupported) return <WebGLFallback />;
+
   return (
     <main className="relative h-dvh min-h-72 overflow-hidden bg-[#b5ccd6] text-white">
       <ExperienceCanvas
@@ -48,7 +51,7 @@ export default function MindspaceLabPage() {
         loadingLabel="Loading Mindspace…"
       >
         <MindspaceWorld onStatus={setStatus} />
-        <LabOrbitCameraRig
+        <OrbitCameraRig
           key={viewRevision}
           position={selected.position}
           target={selected.target}
@@ -77,12 +80,6 @@ export default function MindspaceLabPage() {
                 : 'Loading city'}
           </p>
         </div>
-        <Link
-          to="/"
-          className="pointer-events-auto rounded-lg bg-[#172423]/90 px-3 py-2 text-xs font-medium hover:bg-[#273b35]"
-        >
-          Portfolio
-        </Link>
       </header>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 space-y-2 p-4 sm:p-6">
@@ -107,7 +104,7 @@ export default function MindspaceLabPage() {
             <span className="hidden sm:inline">
               Drag to orbit · Right-drag to pan · Scroll to zoom · 1–4 for views
             </span>
-            <span className="sm:hidden">Drag to orbit · Pinch to zoom</span>
+            <span className="sm:hidden">Drag to orbit · Two fingers to pan or pinch</span>
           </p>
           <p className="pointer-events-auto rounded-md bg-[#172423]/90 px-2.5 py-1.5">
             <a href="https://www.openstreetmap.org/copyright" className="underline">

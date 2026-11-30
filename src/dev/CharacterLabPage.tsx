@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CharacterModelActor, type CharacterModelStats } from '@/dev/CharacterModelActor';
-import { LabOrbitCameraRig } from '@/dev/LabOrbitCameraRig';
+import { OrbitCameraRig } from '@/experience/camera/OrbitCameraRig';
 import { ExperienceCanvas } from '@/experience/ExperienceCanvas';
 import { CHARACTER_ANIMATION_CLIPS } from '@/experience/character/CharacterRigController';
 import { EnvironmentPlaceholder } from '@/experience/environment/EnvironmentPlaceholder';
@@ -197,7 +197,7 @@ export default function CharacterLabPage() {
                 <directionalLight position={[-2.8, 2.8, 3.2]} intensity={1.15} color="#e8f2ff" />
                 <directionalLight position={[0.0, 2.2, -3.5]} intensity={1.25} color="#fff2dc" />
 
-                <LabOrbitCameraRig
+                <OrbitCameraRig
                   position={activeAngle.position}
                   target={activeAngle.target}
                   reducedMotion={reducedMotion}

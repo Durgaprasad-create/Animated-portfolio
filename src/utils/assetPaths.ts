@@ -1,12 +1,6 @@
 export const MODEL_ASSETS = {
   testAnimation: '/models/test-animation.glb',
   character: '/models/character/character.glb',
-  morningStreet: '/models/environment/morning-street.glb',
-} as const;
-
-export const ENVIRONMENT_TEXTURES = {
-  skyMorning: '/textures/environment/sky-painted-morning.webp',
-  distantHorizon: '/textures/environment/painted-distant-horizon.webp',
 } as const;
 
 export const AUDIO_ASSETS = {

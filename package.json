@@ -21,7 +21,6 @@
     "test:e2e": "playwright test",
     "blender:export": "node scripts/assets/run-blender-export.mjs",
     "blender:character": "node scripts/assets/run-character-build.mjs",
-    "blender:environment": "node scripts/assets/run-environment-build.mjs",
     "blender:mindspace": "node scripts/assets/run-mindspace-build.mjs"
   },
   "dependencies": {

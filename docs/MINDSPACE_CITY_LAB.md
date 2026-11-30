@@ -1,6 +1,6 @@
-# Mindspace, Madhapur city lab
+# Mindspace, Madhapur city explorer
 
-Open [the Mindspace lab](http://localhost:5173/dev/mindspace) from the existing Vite server. Drag to orbit, right-drag to pan, and scroll to zoom. Touch supports orbit and pinch. The Aerial, Street level, Opening camera, and District buttons also have keyboard shortcuts 1–4. Click the active preset again to reset its camera.
+Open [the city](http://localhost:5173/) from the existing Vite server. Drag to orbit, right-drag to pan, and scroll to zoom. Touch supports orbit and pinch. The Aerial, Street level, Opening camera, and District buttons also have keyboard shortcuts 1–4. Click the active preset again to reset its camera.
 
 ## Geography and authorship
 
@@ -16,7 +16,7 @@ The supplied satellite screenshot and photos were used for visual study. Google 
 
 - `npm run blender:mindspace` rebuilds `artwork/blender/mindspace.blend` and the browser GLB from the local source archive. It uses Blender 5.3 with the built-in glTF meshopt exporter. `npm run blender:mindspace -- --refresh` fetches a new source extract. `--osm-xml <path>` allows a local XML export.
 - Blender collections distinguish ground, circulation, metro, canopy, planting, detailed landmark façades, and district tiles. The immediate footpath is authored in metres and can support a later standing character. The landmark district uses real footprints with detailed surfaces. The outer district batches simple massing by 500 m cells.
-- The web scene loads on demand under the existing development-route guard. It reuses the orbit controls and canvas and uses a local sky, fog, and one static shadow capture. The Japanese street and portfolio interaction continue to use their established routes and assets.
+- The homepage and guarded `/dev/mindspace` route use the same explorer, orbit camera, locally bundled assets and static shadows.
 - For the next geographic expansion, crop a second open extract into tiles using the same origin. QGIS or BlenderGIS can inspect a georeferenced layer before it reaches the builder. Overture can be evaluated against the current footprint gaps and height estimates, with licence and provenance checked by layer. Stream outer tiles as separate GLBs once the footprint grows. [BlenderGIS](https://github.com/domlysz/BlenderGIS) · [Overture building data](https://docs.overturemaps.org/guides/buildings/) · [Overture attribution](https://docs.overturemaps.org/attribution/)
 
 For terrain, Copernicus GLO-30 is a candidate for broad relief. It is a 30 m surface model, so roof and canopy heights have to be treated separately, and the skywalk, curb, and footpath still need local grade references. [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)

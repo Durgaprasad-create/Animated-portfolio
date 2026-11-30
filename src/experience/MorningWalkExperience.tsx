@@ -2,34 +2,37 @@ import { useCallback, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OpeningWalkCameraRig } from '@/experience/camera/OpeningWalkCameraRig';
 import { SceneWalkCharacter } from '@/experience/character/SceneWalkCharacter';
-import { WALK_SCENE_BOUNDS, roadCrownY } from '@/experience/character/walkGrounding';
-import { MorningStreetScene } from '@/experience/environment/MorningStreetScene';
+import { WALK_SCENE_BOUNDS, type GroundHeight } from '@/experience/character/walkGrounding';
 import type { AssetLoadStatus } from '@/types/animation';
 import type { InteractionState } from '@/types/interaction';
 
 interface MorningWalkExperienceProps {
+  groundHeight: GroundHeight;
   interactionState?: InteractionState;
   reducedMotion?: boolean;
   onCharacterStatusChange?: (status: AssetLoadStatus, error?: string | null) => void;
-  onEnvironmentStatusChange?: (status: AssetLoadStatus, error?: string | null) => void;
   onLoopWrap?: () => void;
   onOpenNotification?: () => void;
 }
 
 /**
- * Integrates the approved anime character, morning street environment, attached
+ * Integrates the character, attached
  * smartphone prop, and GSAP over-the-shoulder/screen camera choreography.
  */
 export function MorningWalkExperience({
+  groundHeight,
   interactionState = 'CHARACTER_WALKING',
   reducedMotion = false,
   onCharacterStatusChange,
-  onEnvironmentStatusChange,
   onLoopWrap,
   onOpenNotification,
 }: MorningWalkExperienceProps) {
   const characterWorldPosRef = useRef(
-    new THREE.Vector3(WALK_SCENE_BOUNDS.startX, roadCrownY(0), WALK_SCENE_BOUNDS.startZ),
+    new THREE.Vector3(
+      WALK_SCENE_BOUNDS.startX,
+      groundHeight(WALK_SCENE_BOUNDS.startX, WALK_SCENE_BOUNDS.startZ),
+      WALK_SCENE_BOUNDS.startZ,
+    ),
   );
   const phoneWorldPosRef = useRef(new THREE.Vector3());
   const phoneWorldNormalRef = useRef(new THREE.Vector3(0.32, 0.25, 0.91));
@@ -47,19 +50,8 @@ export function MorningWalkExperience({
 
   return (
     <>
-      <MorningStreetScene
-        windEnabled
-        fogEnabled
-        sunMood="earlyMorning"
-        reducedMotion={reducedMotion}
-        shadowFocusRef={characterWorldPosRef}
-        onStatusChange={onEnvironmentStatusChange}
-      />
-
-      {/* Soft morning sky bounce light from behind camera so dark hoodie/hair retain pastel anime nuance */}
-      <directionalLight position={[3, 3.5, 8]} intensity={0.36} color="#E2E9F5" />
-
       <SceneWalkCharacter
+        groundHeight={groundHeight}
         worldPositionRef={characterWorldPosRef}
         interactionState={interactionState}
         reducedMotion={reducedMotion}
@@ -70,6 +62,7 @@ export function MorningWalkExperience({
       />
 
       <OpeningWalkCameraRig
+        groundHeight={groundHeight}
         targetPositionRef={characterWorldPosRef}
         phoneWorldPosRef={phoneWorldPosRef}
         phoneWorldNormalRef={phoneWorldNormalRef}

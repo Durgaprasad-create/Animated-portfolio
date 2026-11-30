@@ -2,7 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { audioManager } from '@/audio/audioManager';
 import { ExperienceCanvas } from '@/experience/ExperienceCanvas';
 import { MorningWalkExperience } from '@/experience/MorningWalkExperience';
-import { WALK_SCENE_BOUNDS, roadCrownY } from '@/experience/character/walkGrounding';
+import {
+  WALK_SCENE_BOUNDS,
+  flatGround,
+  type GroundHeight,
+} from '@/experience/character/walkGrounding';
 import { CinematicTransitionController } from '@/experience/transitions/CinematicTransitionController';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { PortfolioOverlayApp } from '@/portfolio/components/PortfolioOverlayApp';
@@ -11,22 +15,22 @@ import { useExperienceStore } from '@/state/useExperienceStore';
 import type { AssetLoadStatus } from '@/types/animation';
 
 interface MorningWalkViewportProps {
+  groundHeight?: GroundHeight;
+  renderWorld: (onStatus: (status: AssetLoadStatus, error?: string | null) => void) => ReactNode;
   children?: ReactNode;
   interactiveStory?: boolean;
   showPortfolioFallbackLink?: boolean;
   ariaLabel?: string;
 }
 
-/**
- * Full-viewport 3D morning walk viewport combining the anime character and
- * morning city environment. Supports both zero-overlay `/dev/scene-lab` preview
- * and the interactive notification -> over-shoulder -> smartphone -> portfolio flow on `/`.
- */
+/** The host provides the world for the walking and smartphone sequence. */
 export function MorningWalkViewport({
+  groundHeight = flatGround,
+  renderWorld,
   children,
   interactiveStory = false,
   showPortfolioFallbackLink = false,
-  ariaLabel = 'Morning neighborhood opening anime experience',
+  ariaLabel = 'Walking story',
 }: MorningWalkViewportProps) {
   const [characterStatus, setCharacterStatus] = useState<AssetLoadStatus>('loading');
   const [environmentStatus, setEnvironmentStatus] = useState<AssetLoadStatus>('loading');
@@ -53,7 +57,7 @@ export function MorningWalkViewport({
     characterStatus === 'ready' && environmentStatus === 'ready' && loadError === null;
   const sceneStatus: AssetLoadStatus = loadError ? 'error' : sceneReady ? 'ready' : 'loading';
 
-  // Ensure the interactive `/` landing enters active street walking cleanly
+  // Ensure the interactive story enters active street walking cleanly
   useEffect(() => {
     if (!interactiveStory) {
       return;
@@ -316,19 +320,24 @@ export function MorningWalkViewport({
       {interactiveStory ? <CinematicTransitionController /> : null}
 
       <ExperienceCanvas
-        cameraPosition={[0.24, roadCrownY(0) + 2.34, WALK_SCENE_BOUNDS.startZ + 5.75]}
+        cameraPosition={[
+          0.24,
+          groundHeight(WALK_SCENE_BOUNDS.startX, WALK_SCENE_BOUNDS.startZ) + 2.34,
+          WALK_SCENE_BOUNDS.startZ + 5.75,
+        ]}
         cameraFov={50}
         cameraNear={0.04}
         cameraFar={260}
         frameloop={portfolioActive ? 'never' : 'always'}
-        loadingLabel="Entering morning neighborhood scene…"
+        loadingLabel="Loading story…"
         showPortfolioFallbackLink={showPortfolioFallbackLink}
       >
+        {renderWorld(handleEnvironmentStatus)}
         <MorningWalkExperience
+          groundHeight={groundHeight}
           interactionState={effectiveSceneState}
           reducedMotion={reducedMotion}
           onCharacterStatusChange={handleCharacterStatus}
-          onEnvironmentStatusChange={handleEnvironmentStatus}
           onLoopWrap={handleLoopWrap}
           onOpenNotification={handleOpenNotification}
         />

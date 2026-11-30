@@ -7,19 +7,10 @@ import {
   applySmartphoneHoldAndTapPose,
   applyWalkToePushOffRoll,
   computeZeroSlideStepAdvance,
-  roadCrownY,
   sampleWalkMinSoleY,
 } from '@/experience/character/walkGrounding';
 
 describe('walk grounding and secondary motion math', () => {
-  it('computes parabolic road crown surface elevation accurately', () => {
-    expect(roadCrownY(0)).toBeCloseTo(0.028, 5);
-    expect(roadCrownY(3.35)).toBeCloseTo(0, 5);
-    expect(roadCrownY(-3.35)).toBeCloseTo(0, 5);
-    expect(roadCrownY(1.5)).toBeGreaterThan(0);
-    expect(roadCrownY(1.5)).toBeLessThan(0.028);
-  });
-
   it('wraps periodic min sole curve smoothly without boundary seams', () => {
     expect(sampleWalkMinSoleY(0)).toBeCloseTo(sampleWalkMinSoleY(1), 5);
     expect(sampleWalkMinSoleY(0.5)).toBeLessThanOrEqual(0.015);

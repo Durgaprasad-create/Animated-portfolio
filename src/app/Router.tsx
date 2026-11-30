@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Link, Route, Routes } from 'react-router';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { isDevLabsEnabled } from '@/dev/devGuard';
 import { PortfolioLayout } from '@/portfolio/layout/PortfolioLayout';
@@ -7,14 +7,18 @@ import { AboutPage } from '@/portfolio/pages/AboutPage';
 import { ContactPage } from '@/portfolio/pages/ContactPage';
 import { ExperiencePage } from '@/portfolio/pages/ExperiencePage';
 import { HomePage } from '@/portfolio/pages/HomePage';
-import { InteractiveHomePage } from '@/portfolio/pages/InteractiveHomePage';
 import { ProjectsPage } from '@/portfolio/pages/ProjectsPage';
 
 const AnimationLabPage = lazy(() => import('@/dev/AnimationLabPage'));
 const CharacterLabPage = lazy(() => import('@/dev/CharacterLabPage'));
-const EnvironmentLabPage = lazy(() => import('@/dev/EnvironmentLabPage'));
-const SceneLabPage = lazy(() => import('@/dev/SceneLabPage'));
-const MindspaceLabPage = lazy(() => import('@/dev/MindspaceLabPage'));
+
+const MindspaceExplorer = lazy(() => import('@/app/MindspaceExplorer'));
+
+const cityExplorer = (
+  <Suspense fallback={<LoadingScreen label="Loading Mindspace…" />}>
+    <MindspaceExplorer />
+  </Suspense>
+);
 
 function NotFoundView() {
   return (
@@ -38,7 +42,7 @@ export function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={<InteractiveHomePage />} />
+      <Route path="/" element={cityExplorer} />
 
       <Route element={<PortfolioLayout />}>
         <Route path="/portfolio" element={<HomePage />} />
@@ -68,32 +72,9 @@ export function AppRoutes() {
             }
           />
 
-          <Route
-            path="/dev/environment-lab"
-            element={
-              <Suspense fallback={<LoadingScreen label="Loading environment lab…" />}>
-                <EnvironmentLabPage />
-              </Suspense>
-            }
-          />
-
-          <Route
-            path="/dev/mindspace"
-            element={
-              <Suspense fallback={<LoadingScreen label="Loading Mindspace lab…" />}>
-                <MindspaceLabPage />
-              </Suspense>
-            }
-          />
-
-          <Route
-            path="/dev/scene-lab"
-            element={
-              <Suspense fallback={<LoadingScreen label="Loading integrated scene…" />}>
-                <SceneLabPage />
-              </Suspense>
-            }
-          />
+          <Route path="/dev/mindspace" element={cityExplorer} />
+          <Route path="/dev/environment-lab" element={<Navigate to="/dev/mindspace" replace />} />
+          <Route path="/dev/scene-lab" element={<Navigate to="/dev/mindspace" replace />} />
         </>
       ) : null}
 

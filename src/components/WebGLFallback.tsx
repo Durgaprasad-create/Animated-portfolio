@@ -21,7 +21,7 @@ export function WebGLFallback({
       <p className="mt-2 max-w-md text-sm text-[var(--color-text-secondary)]">{description}</p>
       {showPortfolioLink && (
         <Link
-          to="/about"
+          to="/portfolio"
           className="mt-4 inline-flex items-center rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-accent-contrast)] transition hover:opacity-90"
         >
           Open Portfolio View

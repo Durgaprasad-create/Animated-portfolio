@@ -16,18 +16,15 @@ function renderAtRoute(initialEntry: string) {
 }
 
 describe('Portfolio foundation routes', () => {
-  it('keeps `/` free of upfront identity/nav and lets Skip Intro enter PORTFOLIO_ACTIVE', async () => {
-    const user = userEvent.setup();
+  it('offers a standalone portfolio fallback when WebGL is unavailable', async () => {
+    useExperienceStore.setState({ webglSupported: false });
     renderAtRoute('/');
-
-    expect(screen.queryByRole('heading', { name: 'Durga Prasad' })).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('navigation', { name: 'Portfolio navigation' }),
-    ).not.toBeInTheDocument();
-
-    const skipButton = screen.getByRole('button', { name: 'Skip Intro' });
-    await user.click(skipButton);
-    expect(useExperienceStore.getState().interactionState).toBe('PORTFOLIO_ACTIVE');
+    expect(await screen.findByText('3D Scene Unavailable', {}, { timeout: 10000 })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Open Portfolio View' })).toHaveAttribute(
+      'href',
+      '/portfolio',
+    );
+    expect(useExperienceStore.getState().interactionState).toBe('CITY_IDLE');
   });
 
   it('renders owner identity and core navigation on `/portfolio` fallback route', () => {

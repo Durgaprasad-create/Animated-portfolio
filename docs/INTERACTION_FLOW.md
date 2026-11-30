@@ -1,5 +1,7 @@
 # Interaction Flow & State Machine
 
+The walking and smartphone sequence is retained for future integration. City exploration runs independently of its state machine.
+
 ## Separation of Concerns
 
 The portfolio separates three distinct state domains:
@@ -42,7 +44,7 @@ stateDiagram-v2
     RETURN_TO_WORLD --> CHARACTER_WALKING: START_WALK
 ```
 
-_Skip Intro Shortcut_: From any pre-portfolio state on `/` (`CITY_IDLE` through `NOTIFICATION_OPENED`, or forced during locked playback), `SKIP_INTRO` transitions directly to `PORTFOLIO_ACTIVE` in-place on `/` (opening the interactive smartphone portfolio application immediately without requiring the cinematic sequence), while preserving `Return to World` back to street walk.
+_Skip Intro Shortcut_: From any pre-portfolio state in the story viewport (`CITY_IDLE` through `NOTIFICATION_OPENED`, or forced during locked playback), `SKIP_INTRO` transitions directly to `PORTFOLIO_ACTIVE` in-place in the story viewport (opening the interactive smartphone portfolio application immediately without requiring the cinematic sequence), while preserving `Return to World` back to street walk.
 
 ## Guard Guarantees
 

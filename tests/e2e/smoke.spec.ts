@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Portfolio Foundation & Animation Lab Smoke Suite', () => {
-  test('renders clean `/` opening, skips cleanly to portfolio overlay, and supports independent fallback routes', async ({
-    page,
-  }, testInfo) => {
+  test('supports independent portfolio routes', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -13,36 +11,6 @@ test.describe('Portfolio Foundation & Animation Lab Smoke Suite', () => {
     });
 
     await page.setViewportSize({ width: 1360, height: 860 });
-    await page.goto('/');
-
-    // Landing scene must preserve cinema mystery (no upfront identity or nav bar)
-    await expect(page.getByRole('heading', { name: 'Durga Prasad' })).toHaveCount(0);
-    await expect(page.getByRole('navigation', { name: 'Portfolio navigation' })).toHaveCount(0);
-
-    await expect(page.getByTestId('scene-load-status')).toHaveText('Scene: ready', {
-      timeout: 30000,
-    });
-    await expect(page.getByTestId('scene-mist-veil')).toHaveCSS('opacity', '0', {
-      timeout: 15000,
-    });
-    await page.waitForTimeout(800);
-    await page.screenshot({
-      path: testInfo.outputPath('root-home-combined.png'),
-    });
-
-    // Skip Intro enters interactive portfolio workspace directly on `/`
-    await page.getByRole('button', { name: 'Skip Intro' }).click();
-    const app = page.getByTestId('portfolio-screen-app');
-    await expect(app).toBeVisible();
-    await expect(app.getByRole('heading', { name: 'Durga Prasad' })).toBeVisible();
-    await expect(app.getByText('Software Developer', { exact: true })).toBeVisible();
-
-    await app.getByRole('button', { name: 'Return to World' }).click();
-    await expect(page.getByTestId('scene-interaction-state')).toHaveText('CHARACTER_WALKING', {
-      timeout: 12000,
-    });
-
-    // Standalone accessible routes remain independently navigable without WebGL flow
     await page.goto('/portfolio');
     await expect(page.getByRole('heading', { name: 'Durga Prasad' })).toBeVisible();
 

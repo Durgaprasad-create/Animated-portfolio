@@ -1,16 +1,7 @@
 import { Link } from 'react-router';
 import { PORTFOLIO_CONTENT } from '@/data/portfolio';
-import { useExperienceStore } from '@/state/useExperienceStore';
 
 export function HomePage() {
-  const resetExperience = useExperienceStore((state) => state.resetExperience);
-  const dispatchEvent = useExperienceStore((state) => state.dispatchEvent);
-
-  const handleEnterWorld = () => {
-    resetExperience(true);
-    dispatchEvent('START_WALK', { force: true });
-  };
-
   return (
     <section aria-labelledby="home-heading" className="space-y-8">
       <div className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 sm:p-10">
@@ -39,7 +30,6 @@ export function HomePage() {
           ))}
           <Link
             to="/"
-            onClick={handleEnterWorld}
             className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-accent-contrast)] transition hover:opacity-90"
           >
             Return to World

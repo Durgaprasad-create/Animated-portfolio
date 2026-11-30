@@ -9,11 +9,11 @@
 ## Architectural Rules
 
 1. **Strict Separation of Layers**
-   - `src/experience/`: Three.js / R3F scene modules (morning street environment, character rig/animation controller, smartphone prop & screen canvas renderer, GSAP camera rig, transition locks). Never embed portfolio copy or React Router logic inside 3D scene components.
-   - `src/portfolio/`: Functional portfolio UI and fallback routes (`/portfolio`, `/about`, `/experience`, `/projects`, `/contact`). Must work independently of WebGL or the 3D opening sequence; primary identity (`Durga Prasad · Software Developer`) and navigation on `/` remain hidden during the opening walk and reveal only inside the smartphone (`PORTFOLIO_ACTIVE`).
+   - `src/experience/`: Three.js / R3F scene modules (Mindspace world, character rig/animation controller, smartphone prop & screen canvas renderer, GSAP camera rig, transition locks). Never embed portfolio copy or React Router logic inside 3D scene components.
+   - `src/portfolio/`: Functional portfolio UI and fallback routes (`/portfolio`, `/about`, `/experience`, `/projects`, `/contact`). Must work independently of WebGL or the 3D opening sequence. The public homepage opens the Mindspace explorer. Story and phone interactions are reserved for later integration.
    - `src/data/`: Canonical structured content configuration (`portfolio.ts`) decoupled from presentation components (`About` with résumé integration, `Experience` with `Ailenc`, `Projects` [`Software` & `Websites`], `Contact`). Keep explicit placeholder markers until final copy is authored.
    - `src/state/`: Pure finite state machine (`interactionMachine.ts`) and single-source-of-truth Zustand stores (`useExperienceStore` via `dispatchEvent`/`skipIntro`/`resetExperience`, `useAnimationLabStore`, `useAudioStore`).
-   - `src/dev/`: Isolated development tools (`/dev/animation-lab`, `/dev/character-lab`, `/dev/environment-lab`, `/dev/scene-lab`), lazy-loaded, guarded via `isDevLabsEnabled()` (`devGuard.ts`) against public production exposure, and never linked from production portfolio navigation.
+   - `src/dev/`: Isolated development tools (`/dev/animation-lab`, `/dev/character-lab`, `/dev/mindspace`), lazy-loaded, guarded via `isDevLabsEnabled()` (`devGuard.ts`) against public production exposure, and never linked from production portfolio navigation.
 
 2. **Asset Separation**
    - Keep editable `.blend` source files and creative references in `artwork/`.
@@ -30,7 +30,7 @@
    - Dispose Three.js geometries, materials, textures, and `AnimationMixer` instances on unmount (`src/utils/threeCleanup.ts`).
    - Kill GSAP tweens and revert `gsap.context()` / `ScrollTrigger` instances on unmount.
    - Never auto-play audio prior to explicit user interaction; unload Howler instances cleanly.
-   - Respect `prefers-reduced-motion`, provide keyboard navigation, provide a Skip Intro path, and maintain a functional WebGL fallback.
+   - Respect `prefers-reduced-motion`, provide keyboard navigation, provide a Skip Intro path when mounting the story, and maintain a functional WebGL fallback.
 
 ## Verification Standard
 

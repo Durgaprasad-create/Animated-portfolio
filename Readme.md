@@ -1,10 +1,6 @@
 # Durga Prasad — Interactive Portfolio
 
-> Clean Technical & Interactive Baseline
-
-An interactive 3D storytelling personal portfolio for **Durga Prasad (Software Developer)** inspired by the world-first storytelling of Henry Heffernan, the animation craftsmanship of Igloo Inc, and the natural morning light and warmth of _A Silent Voice_.
-
-The root route `/` opens directly into the sunlit anime morning walk scene with only unobtrusive sound and skip-intro controls, reveals the smartphone `"Durga: Hi"` notification on click, tap, or intentional scroll, and transitions into the portfolio application (`Durga Prasad · Software Developer` — `About | Experience | Projects [Software & Websites] | Contact | Return to World`).
+Explore Mindspace in Madhapur, Hyderabad, from the campus roundabout to the surrounding district. The homepage opens the city directly. Drag to orbit, right-drag to pan, and scroll to zoom. On touchscreens, drag with one finger or pan and pinch with two. Keys 1–4 select the four camera presets.
 
 ## Prerequisites
 
@@ -24,7 +20,7 @@ Routes in local development:
 
 - Interactive Experience: `http://localhost:5173/`
 - Accessible Fallback Routes: `http://localhost:5173/portfolio`, `/about`, `/experience`, `/projects`, `/contact`
-- Guarded Development Labs (disabled on public production hosts unless `VITE_ENABLE_DEV_LABS=true`): `/dev/animation-lab`, `/dev/character-lab`, `/dev/environment-lab`, `/dev/scene-lab`
+- Guarded Development Labs (disabled on public production hosts unless `VITE_ENABLE_DEV_LABS=true`): `/dev/animation-lab`, `/dev/character-lab`, `/dev/mindspace`
 
 ## Available Scripts
 
@@ -39,6 +35,8 @@ Routes in local development:
 | `npm test`                                | Run Vitest unit & component tests                                  |
 | `npm run test:e2e`                        | Run Playwright smoke tests against production preview server       |
 | `npm run blender:export`                  | Execute Blender background export for the Phase 1 test asset       |
+
+The city rebuilds with `npm run blender:mindspace`. See [Mindspace geography, sources and build instructions](docs/MINDSPACE_CITY_LAB.md). The earlier Japanese neighborhood and integrated story can be recovered from the local Git tag `archive/pre-mindspace-home`.
 
 ## Direct Blender Export Command
 

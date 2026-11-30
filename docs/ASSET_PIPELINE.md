@@ -56,7 +56,7 @@ See [docs/CHARACTER_ASSET.md](CHARACTER_ASSET.md) for the main anime character s
 
 ## Environment Asset Pipeline
 
-See [docs/ENVIRONMENT_PIPELINE.md](ENVIRONMENT_PIPELINE.md) for the hybrid 2.5D + selective 3D morning city approach (`scripts/assets/paint-anime-environment-textures.mjs` and `scripts/blender/build_environment_asset.py`), `artwork/blender/morning-street.blend`, `public/models/environment/morning-street.glb`, WebP sky/horizon backdrops, and `/dev/environment-lab` preview route.
+See [the Mindspace pipeline](MINDSPACE_CITY_LAB.md) for source geography, Blender authoring, runtime assets and export instructions.
 
 ## Browser Integration & Memory Management
 

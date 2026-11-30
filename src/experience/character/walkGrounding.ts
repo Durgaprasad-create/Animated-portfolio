@@ -48,11 +48,8 @@ export const SECONDARY_MOTION_BONES = {
   ],
 } as const;
 
-/** Exact parabolic asphalt road surface elevation from `build_environment_asset.py`. */
-export function roadCrownY(tx: number): number {
-  const t = Math.max(-1, Math.min(1, tx / 3.35));
-  return 0.028 * (1 - t * t);
-}
+export type GroundHeight = (x: number, z: number) => number;
+export const flatGround: GroundHeight = () => 0;
 
 /** Smoothly interpolated lowest sneaker sole elevation over normalized walk cycle `u in [0, 1)`. */
 export function sampleWalkMinSoleY(normalizedPhase: number): number {

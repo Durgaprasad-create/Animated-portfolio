@@ -2,10 +2,11 @@ import { useEffect, useRef, type MutableRefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { roadCrownY } from '@/experience/character/walkGrounding';
+import { type GroundHeight } from '@/experience/character/walkGrounding';
 import type { InteractionState } from '@/types/interaction';
 
 interface OpeningWalkCameraRigProps {
+  groundHeight: GroundHeight;
   targetPositionRef: MutableRefObject<THREE.Vector3>;
   phoneWorldPosRef: MutableRefObject<THREE.Vector3>;
   phoneWorldNormalRef: MutableRefObject<THREE.Vector3>;
@@ -26,6 +27,7 @@ const BASE_FOV = 47;
  * GSAP-eased over-the-shoulder phone framing, and camera push into the OLED screen.
  */
 export function OpeningWalkCameraRig({
+  groundHeight,
   targetPositionRef,
   phoneWorldPosRef,
   phoneWorldNormalRef,
@@ -115,7 +117,7 @@ export function OpeningWalkCameraRig({
     prevTeleportRef.current = teleportToken;
     const activeCam = cameraRef.current;
     const targetPos = targetPositionRef.current;
-    const groundY = roadCrownY(targetPos.x);
+    const groundY = groundHeight(targetPos.x, targetPos.z);
     activeCam.position.set(
       targetPos.x + BASE_TRAIL_OFFSET.x,
       groundY + BASE_TRAIL_OFFSET.y,
@@ -127,7 +129,7 @@ export function OpeningWalkCameraRig({
       targetPos.z + BASE_LOOK_AHEAD.z,
     );
     activeCam.lookAt(lookVecRef.current);
-  }, [targetPositionRef, teleportToken]);
+  }, [groundHeight, targetPositionRef, teleportToken]);
 
   // Passive pointer parallax listener normalized across viewport
   useEffect(() => {
@@ -183,7 +185,7 @@ export function OpeningWalkCameraRig({
     const narrowFovBoost = aspect < 0.9 ? THREE.MathUtils.clamp((0.9 - aspect) * 10, 0, 6) : 0;
 
     const charPos = targetPositionRef.current;
-    const groundY = roadCrownY(charPos.x);
+    const groundY = groundHeight(charPos.x, charPos.z);
     const px = pointerDampedRef.current.x;
     const py = pointerDampedRef.current.y;
 

@@ -4,7 +4,7 @@ import { useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 
-interface LabOrbitCameraRigProps {
+interface OrbitCameraRigProps {
   position: readonly [number, number, number];
   target: readonly [number, number, number];
   reducedMotion: boolean;
@@ -15,9 +15,9 @@ interface LabOrbitCameraRigProps {
 }
 
 /**
- * Shared GSAP + OrbitControls camera helper for isolated `/dev/*` inspection labs.
+ * Shared GSAP + OrbitControls camera helper for world and asset inspection.
  */
-export function LabOrbitCameraRig({
+export function OrbitCameraRig({
   position,
   target,
   reducedMotion,
@@ -25,7 +25,7 @@ export function LabOrbitCameraRig({
   maxDistance,
   maxPolarAngle = Math.PI * 0.495,
   tweenDurationSec = 0.72,
-}: LabOrbitCameraRigProps) {
+}: OrbitCameraRigProps) {
   const { camera } = useThree();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const tweensRef = useRef<gsap.core.Tween[]>([]);
