@@ -1,0 +1,9 @@
+dist/
+coverage/
+playwright-report/
+test-results/
+node_modules/
+artwork/blender/*.blend
+public/models/
+public/audio/
+package-lock.json
