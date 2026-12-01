@@ -1,6 +1,6 @@
 # Durga Prasad — Interactive Portfolio
 
-Explore Mindspace in Madhapur, Hyderabad, from the campus roundabout to the surrounding district. The homepage opens the city directly. Drag to orbit, right-drag to pan, and scroll to zoom. On touchscreens, drag with one finger or pan and pinch with two. Keys 1–4 select the four camera presets.
+Explore Mindspace in Madhapur, Hyderabad, from the campus roundabout to the surrounding district. The homepage opens the city directly. Drag to orbit, right-drag to pan, and scroll to zoom. On touchscreens, drag with one finger or pan and pinch with two. Keys 1–5 select the orbit presets. Choose **Walk the skywalk** to move at eye level with W/S or the touch controls. **Time of day** changes the sun, sky and campus lighting.
 
 ## Prerequisites
 

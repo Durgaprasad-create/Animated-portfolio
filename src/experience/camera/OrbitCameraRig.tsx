@@ -12,6 +12,7 @@ interface OrbitCameraRigProps {
   maxDistance: number;
   maxPolarAngle?: number;
   tweenDurationSec?: number;
+  revision?: number;
 }
 
 /**
@@ -24,6 +25,7 @@ export function OrbitCameraRig({
   minDistance,
   maxDistance,
   maxPolarAngle = Math.PI * 0.495,
+  revision = 0,
   tweenDurationSec = 0.72,
 }: OrbitCameraRigProps) {
   const { camera } = useThree();
@@ -48,7 +50,7 @@ export function OrbitCameraRig({
 
     killActiveTweens();
 
-    if (!initializedRef.current) {
+    if (!initializedRef.current || reducedMotion) {
       initializedRef.current = true;
       camera.position.set(px, py, pz);
       controls.target.set(tx, ty, tz);
@@ -57,7 +59,7 @@ export function OrbitCameraRig({
     }
 
     gsap.ticker.lagSmoothing(0);
-    const duration = reducedMotion ? 0.12 : tweenDurationSec;
+    const duration = tweenDurationSec;
 
     const posTween = gsap.to(camera.position, {
       x: px,
@@ -86,7 +88,7 @@ export function OrbitCameraRig({
     return () => {
       killActiveTweens();
     };
-  }, [camera, killActiveTweens, px, py, pz, reducedMotion, tweenDurationSec, tx, ty, tz]);
+  }, [camera, killActiveTweens, px, py, pz, reducedMotion, revision, tweenDurationSec, tx, ty, tz]);
 
   return (
     <OrbitControls

@@ -39,6 +39,33 @@ for (const route of ['/', '/dev/mindspace']) {
     expect(
       requests.filter((url) => /morning-street|character\.glb|notification-chime/.test(url)),
     ).toEqual([]);
+    if (route === '/') {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.getByRole('button', { name: 'Campus approach' }).click();
+      const crop = { x: 250, y: 155, width: 490, height: 300 };
+      const frames = new Set<string>();
+      for (const mode of ['Morning', 'Midday', 'Golden hour', 'Dusk', 'Night']) {
+        await page.getByLabel('Time of day').selectOption(mode);
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            ),
+        );
+        frames.add((await page.screenshot({ clip: crop })).toString('base64'));
+      }
+      expect(frames.size).toBe(5);
+      await page.getByRole('button', { name: 'Walk the skywalk' }).click();
+      await expect(page.getByRole('button', { name: 'Forward' })).toBeVisible();
+      const before = await page.screenshot({ clip: crop });
+      await page.keyboard.down('w');
+      await page.waitForTimeout(800);
+      await page.keyboard.up('w');
+      expect((await page.screenshot({ clip: crop })).equals(before)).toBe(false);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('button', { name: 'Forward' })).toHaveCount(0);
+      expect(requests.filter((url) => url.endsWith('/streetscape.glb')).length).toBeGreaterThan(0);
+    }
     expect(errors).toEqual([]);
   });
 }

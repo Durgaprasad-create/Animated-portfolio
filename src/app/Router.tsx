@@ -1,5 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router';
+import { WebGLFallback } from '@/components/WebGLFallback';
+import { useExperienceStore } from '@/state/useExperienceStore';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { isDevLabsEnabled } from '@/dev/devGuard';
 import { PortfolioLayout } from '@/portfolio/layout/PortfolioLayout';
@@ -14,11 +16,15 @@ const CharacterLabPage = lazy(() => import('@/dev/CharacterLabPage'));
 
 const MindspaceExplorer = lazy(() => import('@/app/MindspaceExplorer'));
 
-const cityExplorer = (
-  <Suspense fallback={<LoadingScreen label="Loading Mindspace…" />}>
-    <MindspaceExplorer />
-  </Suspense>
-);
+function CityRoute() {
+  const supported = useExperienceStore((s) => s.webglSupported);
+  if (!supported) return <WebGLFallback />;
+  return (
+    <Suspense fallback={<LoadingScreen label="Loading Mindspace…" />}>
+      <MindspaceExplorer />
+    </Suspense>
+  );
+}
 
 function NotFoundView() {
   return (
@@ -42,7 +48,7 @@ export function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={cityExplorer} />
+      <Route path="/" element={<CityRoute />} />
 
       <Route element={<PortfolioLayout />}>
         <Route path="/portfolio" element={<HomePage />} />
@@ -72,7 +78,7 @@ export function AppRoutes() {
             }
           />
 
-          <Route path="/dev/mindspace" element={cityExplorer} />
+          <Route path="/dev/mindspace" element={<CityRoute />} />
           <Route path="/dev/environment-lab" element={<Navigate to="/dev/mindspace" replace />} />
           <Route path="/dev/scene-lab" element={<Navigate to="/dev/mindspace" replace />} />
         </>

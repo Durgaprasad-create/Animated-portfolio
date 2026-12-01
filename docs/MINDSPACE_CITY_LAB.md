@@ -1,6 +1,16 @@
 # Mindspace, Madhapur city explorer
 
-Open [the city](http://localhost:5173/) from the existing Vite server. Drag to orbit, right-drag to pan, and scroll to zoom. Touch supports orbit and pinch. The Aerial, Street level, Opening camera, and District buttons also have keyboard shortcuts 1–4. Click the active preset again to reset its camera.
+Open [the city](http://localhost:5173/) from the existing Vite server. Drag to orbit, right-drag to pan, and scroll to zoom. Touch supports orbit and pinch. Keys 1–5 select Aerial, Street level, Opening camera, District and Campus approach. The homepage starts on the campus approach at golden hour. Click the active preset again to reset its camera.
+
+## Atmosphere and exploration
+
+The original 7.2 MB city GLB and midday sun, fog, fill and reflection settings are retained. Morning and golden hour change sun direction, shadow length, fog range and the balance of warm direct and cool indirect light. Dusk and night add a horizon gradient, occupied office bays, sculpture uplighting, deck-edge strips, pavement light pools and vehicle lamps. A shared uniform controls interior brightness across material batches.
+
+Walk the skywalk follows the north ring, the connector and the south ring at 1.58 metres above the modelled deck. W/S or Up/Down move along it. A/D, Left/Right and dragging turn the view. Touch users can hold Forward or Back and drag to look around. Escape or any orbit preset exits. Traffic can be paused and starts stationary with reduced motion enabled. Camera presets share one interruptible orbit rig.
+
+The additive Blender layer includes a further 1,736 mapped building footprints selected from the original OSM bounding box between 1.25 and 1.8 km from the rotary. Coverage at the outer edge follows the original rectangular extract. The compressed outer source is downloadable beside the original ODbL data. The layer also supplies screens and fins on office blocks, planted verge segments between mapped carriageways, lamp heads, benches, pavilions and the illuminated rail. The kiosk and furniture placements are interpretations. Thirteen instanced vehicles circulate along OSM ways 117502894 and 563754491 and the connecting arcs of both rotaries.
+
+The lighting study used the campus operator’s photographed boardwalk, glazed kiosks and lit rooflines, the Madhapur dusk panorama and the supplied daytime, nighttime and map views. The architectural study informed the scale of the planted buffers and pedestrian gathering spaces. [Nighttime boardwalk and kiosks, pages 23–24](https://www.mindspacereit.com/wp-content/uploads/2020/11/Investor-Presentation_Q1FY2022.pdf#page=23) · [Madhapur and Raidurg at dusk, page 43](https://www.mindspacereit.com/wp-content/uploads/2026/11/Investor-Presentation_Q2-FY27-1.pdf#page=43) · [Campus design study](https://www.moforge.co/mindspace)
 
 ## Geography and authorship
 
@@ -14,7 +24,7 @@ The supplied satellite screenshot and photos were used for visual study. Google 
 
 ## Build and expansion
 
-- `npm run blender:mindspace` rebuilds `artwork/blender/mindspace.blend` and the browser GLB from the local source archive. It uses Blender 5.3 with the built-in glTF meshopt exporter. `npm run blender:mindspace -- --refresh` fetches a new source extract. `--osm-xml <path>` allows a local XML export.
+- `npm run blender:mindspace` rebuilds `artwork/blender/mindspace.blend` and the browser GLB from the local source archive. It also runs `scripts/blender/build_mindspace_details.py` to export the additive GLB and route data from the checked-in extracts. It uses Blender 5.3 with the built-in glTF meshopt exporter. `npm run blender:mindspace -- --refresh` fetches a new source extract. `--osm-xml <path>` allows a local XML export.
 - Blender collections distinguish ground, circulation, metro, canopy, planting, detailed landmark façades, and district tiles. The immediate footpath is authored in metres and can support a later standing character. The landmark district uses real footprints with detailed surfaces. The outer district batches simple massing by 500 m cells.
 - The homepage and guarded `/dev/mindspace` route use the same explorer, orbit camera, locally bundled assets and static shadows.
 - For the next geographic expansion, crop a second open extract into tiles using the same origin. QGIS or BlenderGIS can inspect a georeferenced layer before it reaches the builder. Overture can be evaluated against the current footprint gaps and height estimates, with licence and provenance checked by layer. Stream outer tiles as separate GLBs once the footprint grows. [BlenderGIS](https://github.com/domlysz/BlenderGIS) · [Overture building data](https://docs.overturemaps.org/guides/buildings/) · [Overture attribution](https://docs.overturemaps.org/attribution/)
@@ -23,7 +33,7 @@ For terrain, Copernicus GLO-30 is a candidate for broad relief. It is a 30 m sur
 
 ## Materials and scale
 
-The 1.25 km study includes 2,180 extruded building footprints, 1,405 source highway ways before render filtering, and 1,058 tree placements. The compressed browser model is about 7.2 MB. Far buildings and trees use simpler geometry than the campus and immediate footpath.
+The 1.25 km study includes 2,180 extruded building footprints, 1,405 source highway ways before render filtering, and 1,058 tree placements before the outer-district and streetscape additions. The compressed browser model is about 7.2 MB. Far buildings and trees use simpler geometry than the campus and immediate footpath.
 
 The pavers and asphalt use packed CC0 albedo textures. Leaf sprites in the near canopy are original ImageGen artwork mapped onto staggered intersecting cards. The infrastructure, trunks, larger canopies, and building façades are original meshes. [Asphalt 01](https://polyhaven.com/a/asphalt_01) · [Concrete Pavement](https://polyhaven.com/a/concrete_pavement)
 
@@ -33,6 +43,6 @@ The editable leaf source is `artwork/textures/mindspace/rain-tree-sprig.png`. It
 
 ## Current limits
 
-The terrain is flat, tall-building profiles are incomplete, and the surrounding skyline contains inferred heights and missing footprint areas. Roads use nominal widths and do not reproduce all turning lanes, grades, signage, or bridge clearances. The northern rotary is the focus of the detail pass. Stair, lift, and metro placement is approximate and the complete one-kilometre pedestrian network remains to be surveyed or modelled. Vegetation combines mapped trees with authored planting. The city has no pedestrians, vehicles, character or smartphone events in this iteration. Its existing road and walkway centerlines can serve as inputs for those systems after pedestrian and vehicle routes are reviewed.
+The terrain is flat, tall-building profiles are incomplete, and the surrounding skyline contains inferred heights and missing footprint areas. Roads use nominal widths and do not reproduce all turning lanes, grades, signage, or bridge clearances. The northern rotary is the focus of the detail pass. Stair, lift, and metro placement is approximate and the complete one-kilometre pedestrian network remains to be surveyed or modelled. Vegetation combines mapped trees with authored planting. Traffic currently follows one closed circuit. Pedestrians, crosswalk behaviour and branching exploration through stairs and lifts remain future work. Its existing road and walkway centerlines can serve as inputs for those systems after pedestrian and vehicle routes are reviewed.
 
-The next visual target is the ring-to-footpath sequence and the two most visible office façades. Verify actual building heights and ground grades, then add specific forecourt paving, planted medians, tower entrances, and stronger vegetation silhouettes. Use a short street-level camera study before introducing motion in the surrounding city.
+The next visual target is the ring-to-footpath sequence and the two most visible office façades. Verify actual building heights and ground grades, then add specific forecourt paving, planted medians, tower entrances, and stronger vegetation silhouettes. Use a short street-level camera study to check sightlines before adding pedestrian routes.
